@@ -16,11 +16,51 @@ let pacmanDownImage;
 let pacmanUpImage;
 let pacmanLeftImage;
 let pacmanRigtImage;
-let wallImage;
+let wallImage; 
+//X = wall, O = skip, P = pac man, ' ' = food
+//Ghosts: b = blue, o = orange, p = pink, r = red
+const tileMap = [
+    "XXXXXXXXXXXXXXXXXXX",
+    "X        X        X",
+    "X XX XXX X XXX XX X",
+    "X                 X",
+    "X XX X XXXXX X XX X",
+    "X    X       X    X",
+    "XXXX XXXX XXXX XXXX",
+    "OOOX X       X XOOO",
+    "XXXX X XXrXX X XXXX",
+    "O       bpo       O",
+    "XXXX X XXXXX X XXXX",
+    "OOOX X       X XOOO",
+    "XXXX X XXXXX X XXXX",
+    "X        X        X",
+    "X XX XXX X XXX XX X",
+    "X  X     P     X  X",
+    "XX X X XXXXX X X XX",
+    "X    X   X   X    X",
+    "X XXXXXX X XXXXXX X",
+    "X                 X",
+    "XXXXXXXXXXXXXXXXXXX" 
+];
+
+
+const walls=new Set();
+const foods=new Set();
+const Ghosts=new Set();
+let pacman;
+
+window.onload=function() {
+    board = document.getElementById("board");
+    board.height=boardHeight;
+    board.width=boardWidth;
+    context=board.getContext("2d"); //used for drawing on the board
+
+    loadImages();
+}
 
 function loadImages() {
     wallImage=new image();
-    wallImage.src ="./wall.png";
+    wallImage.src="./wall.png";
 
     blueGhostImage=new image();
     blueGhostImage.src="./blueGhost.png";
@@ -39,13 +79,27 @@ function loadImages() {
     pacmanLeftImage.src="./pacmanLeft.png";
     pacmanRigtImage=new image();
     pacmanRigtImage.src="./pacmanRight.png";
+
+
 }
 
-window.onload=function() {
-    board = document.getElementById("board");
-    board.height=boardHeight;
-    board.width=boardWidth;
-    context=board.getContext("2d"); //used for drawing on the board
+function loadMap(){
+	walls.clear();
+	foods.clear();
+	Ghosts.clear();
 
-    loadImages();
+}
+
+
+class block {
+	construction(image,x,y,width,height){
+this.image = Image;
+	this.x=x;
+	this.y=y;
+	this.width=width;
+	this.height=height;
+
+	this.startx=x;
+	this.starty=y;
+}   
 }
