@@ -16,7 +16,7 @@ let pacmanDownImage;
 let pacmanUpImage;
 let pacmanLeftImage;
 let pacmanRigtImage;
-let wallImage; 
+let wallImage;
 //X = wall, O = skip, P = pac man, ' ' = food
 //Ghosts: b = blue, o = orange, p = pink, r = red
 const tileMap = [
@@ -46,38 +46,46 @@ const tileMap = [
 
 const walls=new Set();
 const foods=new Set();
-const Ghosts=new Set();
+const ghosts=new Set();
 let pacman;
 
 window.onload=function() {
     board = document.getElementById("board");
     board.height=boardHeight;
     board.width=boardWidth;
+    
     context=board.getContext("2d"); //used for drawing on the board
 
     loadImages();
+    loadMap();
+    console.log(walls.size);
+    console.log(foods.size);
+    console.log(ghosts.size);
+
+
+    update();
 }
 
 function loadImages() {
-    wallImage=new image();
+    wallImage=new Image();
     wallImage.src="./wall.png";
 
-    blueGhostImage=new image();
+    blueGhostImage=new Image();
     blueGhostImage.src="./blueGhost.png";
-    orangeGhostImage=new image();
+    orangeGhostImage=new Image();
     orangeGhostImage.src="./orangeGhost.png";
-    pinkGhostImage=new image();
+    pinkGhostImage=new Image();
     pinkGhostImage.src="./pinkGhost.png";
-    redGhostImage=new image();
+    redGhostImage=new Image();
     redGhostImage.src="./redGhost.png";
 
-    pacmanDownImage=new image();
+    pacmanDownImage=new Image();
     pacmanDownImage.src="./pacmanDown.png";
-    pacmanUpImage=new image();
+    pacmanUpImage=new Image();
     pacmanUpImage.src="./pacmanUp.png";
-    pacmanLeftImage=new image();
+    pacmanLeftImage=new Image();
     pacmanLeftImage.src="./pacmanLeft.png";
-    pacmanRigtImage=new image();
+    pacmanRigtImage=new Image();
     pacmanRigtImage.src="./pacmanRight.png";
 
 
@@ -86,20 +94,73 @@ function loadImages() {
 function loadMap(){
 	walls.clear();
 	foods.clear();
-	Ghosts.clear();
+	ghosts.clear();
 
+    for (let r=0; r < rowCount; r++){
+        for (let c=0; c < columnCount; c++){
+            const row =tileMap[r];
+            const tileMapChar=row[c];
+
+            const x=c*tileSize;
+            const y=r*tileSize;
+
+            if (tileMapChar == "X") {
+                //block wall
+                const wall=new block(wallImage,x,y,tileSize, tileSize);
+                walls.add(wall);
+       `` }
+            else if (tileMapChar == "b") {
+                //blue ghost
+                const ghost = new block(blueGhostImage, x,y,tileSize,tileSize);
+                ghosts.add(ghost);
+        }
+            else if (tileMapChar == "o"){
+                //orange ghost
+                const ghost =  new block(orangeGhostImage, x,y,tileSize,tileSize);
+                ghosts.add(ghost);
+        }
+            else if (tileMapChar == "p"){
+                //pink ghost
+                const ghost = new block(pinkGhostImage, x,y,tileSize,tileSize);
+                ghosts.add(ghost);
+        }
+            else if (tileMapChar == "r"){
+                //red ghost
+                const ghost = new block(redGhostImage, x,y,tileSize,tileSize);
+                ghosts.add(ghost);
+        }
+            else if (tileMapChar == "P"){
+                //pacman
+                pacman = new block(pacmanRigtImage, x,y,tileSize,tileSize);
+        }
+            else if (tileMapChar == " "){
+                //empty is food
+            const food = new block(null, x +14,y+14,tileSize,tileSize);
+            foods.add(food);
+            }  
+        }
+    }
 }
-
 
 class block {
 	construction(image,x,y,width,height){
-this.image = Image;
-	this.x=x;
-	this.y=y;
-	this.width=width;
-	this.height=height;
+        this.image = Image;
+	    this.x=x;
+	    this.y=y;
+	    this.width=width;
+	    this.height=height;
 
-	this.startx=x;
-	this.starty=y;
-}   
+	    this.startx=x;
+	    this.starty=y;
+    }   
+}
+
+
+function draw(){
+    context.drawImage(pacman.image, pacman.x, pacman.y, pacman.width, pacman.height);
+}
+
+function update(){
+    draw();
+    setTimeout(update, 50); //20 FPS 1=> 1000/20= 50
 }
