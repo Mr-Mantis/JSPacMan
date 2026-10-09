@@ -68,25 +68,25 @@ window.onload=function() {
 
 function loadImages() {
     wallImage=new Image();
-    wallImage.src="./wall.png";
+    wallImage.src="wall.png";
 
     blueGhostImage=new Image();
-    blueGhostImage.src="./blueGhost.png";
+    blueGhostImage.src="blueGhost.png";
     orangeGhostImage=new Image();
-    orangeGhostImage.src="./orangeGhost.png";
+    orangeGhostImage.src="orangeGhost.png";
     pinkGhostImage=new Image();
-    pinkGhostImage.src="./pinkGhost.png";
+    pinkGhostImage.src="pinkGhost.png";
     redGhostImage=new Image();
-    redGhostImage.src="./redGhost.png";
+    redGhostImage.src="redGhost.png";
 
     pacmanDownImage=new Image();
-    pacmanDownImage.src="./pacmanDown.png";
+    pacmanDownImage.src="pacmanDown.png";
     pacmanUpImage=new Image();
-    pacmanUpImage.src="./pacmanUp.png";
+    pacmanUpImage.src="pacmanUp.png";
     pacmanLeftImage=new Image();
-    pacmanLeftImage.src="./pacmanLeft.png";
-    pacmanRigtImage=new Image();
-    pacmanRigtImage.src="./pacmanRight.png";
+    pacmanLeftImage.src="pacmanLeft.png";
+    pacmanRightImage=new Image();
+    pacmanRightImage.src="pacmanRight.png";
 
 
 }
@@ -131,7 +131,7 @@ function loadMap(){
         }
             else if (tileMapChar == "P"){
                 //pacman
-                pacman = new block(pacmanRigtImage, x,y,tileSize,tileSize);
+                pacman = new block(pacmanRightImage, x,y,tileSize,tileSize);
         }
             else if (tileMapChar == " "){
                 //empty is food
@@ -143,8 +143,8 @@ function loadMap(){
 }
 
 class block {
-	construction(image,x,y,width,height){
-        this.image = Image;
+	constructor(image,x,y,width,height){
+        this.image = image;
 	    this.x=x;
 	    this.y=y;
 	    this.width=width;
@@ -158,9 +158,23 @@ class block {
 
 function draw(){
     context.drawImage(pacman.image, pacman.x, pacman.y, pacman.width, pacman.height);
+    for (let ghost of ghosts.values()){
+        context.drawImage(ghost.image, ghost.x, ghost.y,ghost.width, ghost.height);
+    }
+    for(let wall of walls.values()){
+	    context.drawImage(wall.image, wall.x, wall.y, wall.width, wall.height);
+    } 
+    context.fillStyle="white";
+    for(let food of foods.values()){
+        context.fillRect(food.x, food.y, food.width, food.height);
+    }     
 }
 
 function update(){
     draw();
     setTimeout(update, 50); //20 FPS 1=> 1000/20= 50
 }
+context.fillStyle="white";
+    for(let food of foods.values()){
+        context.fillRect(food.x, food.y, food.width, food.height);
+    }
