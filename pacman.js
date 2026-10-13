@@ -166,6 +166,16 @@ class block {
         this.updateVelocity();
         this.x += this.velocityX;
         this.y += this.velocityY;
+
+        for (let wall of walls.values()){
+            if (collision(this, wall)) {
+                pacman.x -= pacman.velocityX;
+                pacman.y -= pacman.velocityY;
+                this.direction = prevDirection; 
+                this.updateVelocity();
+                return;
+            }
+        }
     }
 
     updateVelocity(){
