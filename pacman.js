@@ -47,9 +47,14 @@ const tileMap = [
 const walls=new Set();
 const foods=new Set();
 const ghosts=new Set();
-let pacman;
 
 const directions = ['U', 'D', 'L', 'R']; //Up Down Left Right
+
+let pacman;
+
+let score = 0;
+let lives=3;
+let gameOver= false;
 
 window.onload=function() {
     board = document.getElementById("board");
@@ -221,7 +226,17 @@ function draw(){
     context.fillStyle="white";
     for(let food of foods.values()){
         context.fillRect(food.x, food.y, food.width, food.height);
-    }     
+    } 
+    
+    //score
+    context.fillStyle = "white";
+    context.font="14px sans-serif";
+    if (gameOver) {
+        context.fillText("GAME OVER: " + String(score), tileSize/2, tileSize/2);
+    }
+    else {
+        context.fillText("x" + String(lives) + " " + String(score), tileSize/2, tileSize/2);
+    }
 }
 
 function move(){
@@ -255,6 +270,17 @@ function move(){
             }
         }
     }
+
+    //check food collision
+    let foodEaten = null;
+    for(let food of foods.values()) {
+        if (collision(pacman,food)) {
+            foodEaten = food;
+            score += 10;
+            break;
+        }
+    }
+    foods.delete(foodEaten);
 }
 
 function movePacman(e){
