@@ -160,6 +160,17 @@ function collision(a,b){
             a.y + a.height > b.y;
 }
 
+function resetPositions() {
+    pacman.reset();
+    pacman.velocityX = 0;
+    pacman.velocityY = 0;
+    for (let ghost of ghosts.values()) {
+        ghost.reset();
+        const newDirection = directions[Math.floor(Math.random()*4)];
+        ghost.updateDirection(newDirection);
+    }
+}
+
 class block {
 	constructor(image,x,y,width,height){
         this.image = image;
@@ -212,6 +223,10 @@ class block {
             this.velocityY=0;
         }
     }
+    reset() {
+        this.x = this.startx;
+        this.y = this.starty; 
+    }
 }
 
 function draw(){
@@ -254,7 +269,15 @@ function move(){
     }
 
     for (let ghost of ghosts.values()) {
-    
+        if (collision(ghost, pacman)) {
+                lives -= 1;
+                if (lives == 0){
+                    gameOver = true;
+                    return;
+                }
+                resetPositions();
+        }
+
         if (ghost.y == tileSize*9 && ghost.direction != "U" && ghost.direction != "D") {
             ghost.updateDirection("U");
         }
@@ -281,9 +304,25 @@ function move(){
         }
     }
     foods.delete(foodEaten);
+
+    //next level
+    if (foods.size == 0) {
+        loadMap();
+        resetPositions();
+    }
 }
 
 function movePacman(e){
+    if (gameOver) {
+        loadMap();
+        resetPositions();
+        lives = 3;
+        score = 0;
+        gameOver = false;
+        update(); //reset game loop
+        return;
+    }
+
     if (e.code=="ArrowUp" || e.code =="KeyW"){
         pacman.updateDirection("U");
     }
@@ -314,6 +353,9 @@ function movePacman(e){
 
 
 function update(){
+    if (gameOver) {
+        return;
+    }
     move();
     draw();
     setTimeout(update, 50); //20 FPS 1=> 1000/20= 50
